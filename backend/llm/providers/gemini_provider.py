@@ -10,6 +10,13 @@ class GeminiProvider(BaseLLMProvider):
     """
 
     def __init__(self):
+        print("=" * 60)
+        print("Gemini Provider Initializing")
+        print("Provider:", settings.LLM_PROVIDER)
+        print("Model:", settings.GEMINI_MODEL)
+        print("API Key Prefix:", settings.GEMINI_API_KEY[:8])
+        print("=" * 60)
+
         self.client = genai.Client(
             api_key=settings.GEMINI_API_KEY,
         )

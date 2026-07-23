@@ -1,4 +1,4 @@
-from llm.manager import LLMManager
+from core.ai.brain.brain import Brain
 from models.chat import ChatResponse
 
 
@@ -9,16 +9,15 @@ class ChatService:
 
     def __init__(self):
 
-        self.llm = LLMManager()
+        self.brain = Brain()
 
     async def chat(
         self,
         message: str,
     ) -> ChatResponse:
 
-        response = await self.llm.generate_response(
+        response = await self.brain.think(
             message=message,
-            system_prompt="You are VOID, a professional AI assistant.",
         )
 
         return ChatResponse(

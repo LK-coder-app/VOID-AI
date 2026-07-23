@@ -1,11 +1,26 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 
 from api.routes import router
-from config.config import settings
+
+from database.database import init_database
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+
+    await init_database()
+
+    print("=" * 60)
+    print("Database Initialized")
+    print("=" * 60)
+
+    yield
+
 
 app = FastAPI(
-    title=settings.APP_NAME,
-    version="0.1.0",
+    lifespan=lifespan,
 )
 
 app.include_router(router)
